@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação de Financiamento - AutoLuxo Brasil</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/financiamento.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>AutoLuxo</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="estoque.html">Estoque</a></li>
+                <li><a href="../index.html#sobre">Sobre Nós</a></li>
+                <li><a href="financiamento.html" class="active">Financiamento</a></li>
+                <li><a href="../index.html#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="financiamento-page">
+        <section class="financiamento-header">
+            <h1>Simulação de Financiamento</h1>
+            <p>Faça uma simulação personalizada para o seu veículo dos sonhos</p>
+        </section>
+
+        <div class="simulador-container">
+            <div class="veiculo-selecionado">
+                <h2>Veículo Selecionado</h2>
+                <div id="veiculo-info">
+                    <p class="selecionar-veiculo">Por favor, selecione um veículo do nosso estoque</p>
+                    <button id="btn-selecionar-veiculo" class="btn-gold">Selecionar Veículo</button>
+                </div>
+            </div>
+
+            <form id="form-simulacao" class="form-simulacao">
+                <div class="form-section">
+                    <h3>Dados do Financiamento</h3>
+                    
+                    <div class="form-group">
+                        <label for="valor-entrada">Valor de Entrada (R$)</label>
+                        <input type="number" id="valor-entrada" min="0" step="1000" required>
+                        <div class="entrada-slider">
+                            <input type="range" id="entrada-percentual" min="0" max="90" step="5" value="20">
+                            <span id="entrada-percentual-valor">20%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prazo">Prazo (meses)</label>
+                        <select id="prazo" required>
+                            <option value="24">24 meses</option>
+                            <option value="36">36 meses</option>
+                            <option value="48" selected>48 meses</option>
+                            <option value="60">60 meses</option>
+                            <option value="72">72 meses</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo-taxa">Tipo de Taxa</label>
+                        <select id="tipo-taxa" required>
+                            <option value="padrao">Taxa Padrão</option>
+                            <option value="especial">Taxa Especial</option>
+                            <option value="promocional">Taxa Promocional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Dados Pessoais</h3>
+                    
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" maxlength="14" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-simular">Simular Financiamento</button>
+            </form>
+
+            <div id="resultado-simulacao" class="resultado-simulacao hidden">
+                <h3>Resultado da Simulação</h3>
+                <div class="resultado-grid">
+                    <div class="resultado-item">
+                        <span class="label">Valor do Veículo:</span>
+                        <span class="valor" id="resultado-valor-veiculo">R$ 0,00</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Entrada:</span>
+                        <span class="valor" id="resultado-entrada">R$ 0,00</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Valor Financiado:</span>
+                        <span class="valor" id="resultado-valor-financiado">R$ 0,00</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Taxa de Juros:</span>
+                        <span class="valor" id="resultado-taxa">0,00% a.m.</span>
+                    </div>
+                    <div class="resultado-item">
+                        <span class="label">Prazo:</span>
+                        <span class="valor" id="resultado-prazo">0 meses</span>
+                    </div>
+                    <div class="resultado-item destaque">
+                        <span class="label">Parcela Mensal:</span>
+                        <span class="valor" id="resultado-parcela">R$ 0,00</span>
+                    </div>
+                </div>
+                <div class="resultado-acoes">
+                    <button id="btn-refazer" class="btn-secondary">Refazer Simulação</button>
+                    <button id="btn-proposta" class="btn-gold">Solicitar Proposta</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Seleção de Veículo -->
+        <div id="modal-veiculos" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Selecione um Veículo</h2>
+                <div class="veiculos-grid" id="modal-veiculos-grid">
+                    <!-- Veículos serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AutoLuxo Brasil</h3>
+                <p>Sua concessionária premium de veículos de luxo</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Tel: (11) 99999-9999</p>
+                <p>Email: contato@autoluxo.com.br</p>
+            </div>
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/financiamento.js"></script>
+</body>
+</html>

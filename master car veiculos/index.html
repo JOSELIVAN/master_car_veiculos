@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Car Veiculos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./assets/images/mastercarlogo.jpg" id="master_car_logo" alt="mastercarlogo">
+                <h1>Master Car Veiculos Itupeva</h1>
+                
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="pages/estoque.html">Estoque</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="pages/financiamento.html">Financiamento</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="filtros">
+            <h2>Encontre seu Veículo</h2>
+            <div class="filtros-container">
+                <div class="filtro">
+                    <label for="marca">Marca:</label>
+                    <select id="marca">
+                        <option value="">Todas as Marcas</option>
+                        <option value="bmw">BMW</option>
+                        <option value="mercedes">Mercedes-Benz</option>
+                        <option value="audi">Audi</option>
+                        <option value="porsche">Porsche</option>
+                    </select>
+                </div>
+                <div class="filtro">
+                    <label for="modelo">Modelo:</label>
+                    <select id="modelo">
+                        <option value="">Todos os Modelos</option>
+                    </select>
+                </div>
+                <div class="filtro">
+                    <label for="ano">Ano:</label>
+                    <select id="ano">
+                        <option value="">Todos os Anos</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+                <div class="filtro">
+                    <label for="preco">Faixa de Preço:</label>
+                    <select id="preco">
+                        <option value="">Qualquer Preço</option>
+                        <option value="100000">Até R$ 100.000</option>
+                        <option value="200000">Até R$ 200.000</option>
+                        <option value="300000">Até R$ 300.000</option>
+                        <option value="500000">Até R$ 500.000</option>
+                    </select>
+                </div>
+                <button class="btn-buscar">Buscar Veículos</button>
+            </div>
+        </section>
+
+        <section class="veiculos">
+            <h2>Veículos em Destaque</h2>
+            <div class="veiculos-grid">
+                <!-- Os veículos serão adicionados dinamicamente via JavaScript -->
+            </div>
+        </section>
+
+        <section class="favoritos">
+            <h2>Meus Favoritos</h2>
+            <div class="favoritos-grid">
+                <!-- Veículos favoritos serão exibidos aqui -->
+            </div>
+        </section>
+
+        <section class="contato" id="contato">
+            <h2>Entre em Contato</h2>
+            <div class="contato-container">
+                <form id="form-contato">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" name="telefone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chat Online -->
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header">
+            <h3>Chat Online</h3>
+            <button class="chat-toggle">×</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <!-- Mensagens serão adicionadas aqui -->
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-message-input" placeholder="Digite sua mensagem...">
+            <button id="chat-send">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Modal para Galeria de Imagens -->
+    <div class="modal" id="galeria-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="galeria-container">
+                <button class="galeria-nav prev">&lt;</button>
+                <div class="galeria-imagem">
+                    <img src="" alt="Imagem do veículo" id="galeria-imagem-atual">
+                </div>
+                <button class="galeria-nav next">&gt;</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AutoLuxo Brasil</h3>
+                <p>Sua concessionária premium de veículos de luxo</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Tel: (11) 99999-9999</p>
+                <p>Email: contato@autoluxo.com.br</p>
+            </div>
+            <div class="footer-section">
+                <h3>Redes Sociais</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
